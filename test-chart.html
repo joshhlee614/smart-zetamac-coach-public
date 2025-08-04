@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chart.js Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <canvas id="testChart" width="400" height="200"></canvas>
+    <script>
+        // test if Chart.js bar controller is available
+        console.log('Chart registry info:', {
+            hasBarController: !!Chart.registry.getController('bar'),
+            hasLineController: !!Chart.registry.getController('line'),
+            availableControllers: Object.keys(Chart.registry.controllers)
+        });
+
+        const ctx = document.getElementById('testChart').getContext('2d');
+        
+        try {
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Test 1', 'Test 2'],
+                    datasets: [{
+                        type: 'bar',
+                        label: 'Bar Data',
+                        data: [10, 20],
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }, {
+                        type: 'line',
+                        label: 'Line Data',
+                        data: [15, 25],
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            console.log('Chart created successfully:', chart);
+        } catch (error) {
+            console.error('Chart creation failed:', error);
+        }
+    </script>
+</body>
+</html>
