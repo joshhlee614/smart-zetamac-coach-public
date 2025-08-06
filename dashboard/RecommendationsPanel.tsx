@@ -115,7 +115,7 @@ const RecommendationsPanel: React.FC<RecommendationsPanelProps> = ({
               borderRadius: '6px',
               fontSize: '14px'
             }}>
-              💡 <strong>Tip:</strong> Focus on {weaknessAnalysis.slowestOperation} to improve your speed
+              <strong>Tip:</strong> Focus on {weaknessAnalysis.slowestOperation} to improve your speed
             </div>
           )}
         </div>

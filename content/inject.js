@@ -249,7 +249,7 @@ function checkGameEnd() {
             gameData.push(placeholderProblem);
           }
         } else if (deficit < 0) {
-          console.warn(`⚠️ More problems tracked than score - removing ${Math.abs(deficit)} excess`);
+          console.warn(`More problems tracked than score - removing ${Math.abs(deficit)} excess`);
           gameData = gameData.slice(0, score);
         }
         
@@ -258,17 +258,17 @@ function checkGameEnd() {
         
         // validation
         if (gameData.length === score) {
-          console.log(`✅ Perfect match: Score ${score}, Problems tracked ${gameData.length}`);
+          console.log(`Perfect match: Score ${score}, Problems tracked ${gameData.length}`);
         } else {
-          console.warn(`⚠️ Count mismatch: Score ${score}, Problems tracked ${gameData.length}`);
+          console.warn(`Count mismatch: Score ${score}, Problems tracked ${gameData.length}`);
         }
         
         // only save sessions from 120-second games
         if (initialGameDuration === 120) {
-          console.log(`✅ Saving 120s game session with score: ${score}`);
+          console.log(`Saving 120s game session with score: ${score}`);
           saveSessionToFirestore(score, gameData);
         } else {
-          console.log(`⚠️ Skipping session - not 120s game (was ${initialGameDuration}s)`);
+          console.log(`Skipping session - not 120s game (was ${initialGameDuration}s)`);
         }
         
         gameActive = false;
@@ -342,7 +342,15 @@ function getUserAnswer() {
 async function refreshAuthTokenWithRefreshToken(refreshToken) {
   try {
     console.log("Refreshing existing auth token...");
-    const response = await fetch(`https://securetoken.googleapis.com/v1/token?key=${import.meta.env.VITE_FIREBASE_API_KEY}`, {
+    const { getFirebaseApiKey } = await import('../config/firebase-config.js');
+    const apiKey = await getFirebaseApiKey();
+    
+    if (!apiKey) {
+      console.error("Firebase API key not available");
+      return null;
+    }
+    
+    const response = await fetch(`https://securetoken.googleapis.com/v1/token?key=${apiKey}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -378,7 +386,15 @@ async function refreshAuthTokenWithRefreshToken(refreshToken) {
 async function refreshAuthToken() {
   try {
     console.log("Creating new anonymous user...");
-    const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${import.meta.env.VITE_FIREBASE_API_KEY}`, {
+    const { getFirebaseApiKey } = await import('../config/firebase-config.js');
+    const apiKey = await getFirebaseApiKey();
+    
+    if (!apiKey) {
+      console.error("Firebase API key not available");
+      return null;
+    }
+    
+    const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -488,7 +504,7 @@ async function saveSessionToFirestore(score, problems) {
     }
     
     if (response.ok) {
-      console.log("✅ Session saved successfully");
+      console.log("Session saved successfully");
     } else {
       const errorText = await response.text();
       console.error("Firestore error:", response.status, errorText);
@@ -530,12 +546,12 @@ function startProblemObserver() {
     if (initialProblem && !currentProblem) {
       currentProblem = initialProblem;
       problemStartTime = Date.now();
-      console.log(`✅ Initial problem detected on attempt ${initialDetectionCount}: ${initialProblem}`);
+      console.log(`Initial problem detected on attempt ${initialDetectionCount}: ${initialProblem}`);
     } else if (initialDetectionCount < 10) {
       // keep trying for 1 second
       setTimeout(detectInitialProblem, 100);
     } else {
-      console.log("❌ Failed to detect initial problem after 10 attempts");
+      console.log("Failed to detect initial problem after 10 attempts");
     }
   };
   
@@ -554,7 +570,7 @@ function startProblemObserver() {
       const missedProblems = scoreIncrease - 1; // -1 because we expect this mutation to also detect the problem change
       
       if (missedProblems > 0) {
-        console.warn(`⚠️ Score increased by ${scoreIncrease}, but expecting to track 1 problem. Missing ${missedProblems} ultra-fast problems.`);
+        console.warn(`Score increased by ${scoreIncrease}, but expecting to track 1 problem. Missing ${missedProblems} ultra-fast problems.`);
         
         // add placeholder problems for ultra-fast answers we missed
         for (let i = 0; i < missedProblems; i++) {

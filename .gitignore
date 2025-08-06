@@ -89,3 +89,6 @@ web-ext-artifacts/
 
 # Yarn Integrity file
 .yarn-integrity
+
+# Firebase configuration with API keys
+config/firebase-config.js

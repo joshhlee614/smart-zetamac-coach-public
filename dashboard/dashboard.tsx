@@ -60,7 +60,15 @@ const Dashboard: React.FC = () => {
   const refreshAuthToken = async (refreshToken: string) => {
     try {
       console.log('refreshing existing auth token...');
-      const response = await fetch(`https://securetoken.googleapis.com/v1/token?key=${import.meta.env.VITE_FIREBASE_API_KEY}`, {
+      const { getFirebaseApiKey } = await import('../config/firebase-config.js');
+      const apiKey = await getFirebaseApiKey();
+      
+      if (!apiKey) {
+        console.error('Firebase API key not available');
+        return null;
+      }
+      
+      const response = await fetch(`https://securetoken.googleapis.com/v1/token?key=${apiKey}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -96,7 +104,15 @@ const Dashboard: React.FC = () => {
   const createAnonymousUser = async () => {
     try {
       console.log('creating new anonymous user...');
-      const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${import.meta.env.VITE_FIREBASE_API_KEY}`, {
+      const { getFirebaseApiKey } = await import('../config/firebase-config.js');
+      const apiKey = await getFirebaseApiKey();
+      
+      if (!apiKey) {
+        console.error('Firebase API key not available');
+        return null;
+      }
+      
+      const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

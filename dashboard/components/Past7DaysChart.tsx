@@ -197,7 +197,7 @@ const Past7DaysChart: React.FC<Past7DaysChartProps> = ({ sessions }) => {
         borderRadius: '8px',
         border: '1px dashed #ddd'
       }}>
-        <div style={{ fontSize: '48px', marginBottom: '16px', opacity: 0.3 }}>📊</div>
+        <div style={{ fontSize: '24px', marginBottom: '16px', opacity: 0.3 }}>No Data</div>
         <p style={{ margin: 0, fontSize: '16px', fontWeight: '500' }}>No practice data yet</p>
         <p style={{ margin: '4px 0 0 0', fontSize: '14px', opacity: 0.7 }}>Complete some practice sessions to see your 7-day progress</p>
       </div>

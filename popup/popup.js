@@ -34,7 +34,15 @@ async function createAnonymousUser(forceRefresh = false) {
     if (forceRefresh && storage.refreshToken) {
       console.log("Attempting to refresh existing token...");
       try {
-        const refreshResponse = await fetch(`https://securetoken.googleapis.com/v1/token?key=${import.meta.env.VITE_FIREBASE_API_KEY}`, {
+        const { getFirebaseApiKey } = await import('../config/firebase-config.js');
+        const apiKey = await getFirebaseApiKey();
+        
+        if (!apiKey) {
+          console.error("Firebase API key not available");
+          throw new Error("API key not available");
+        }
+        
+        const refreshResponse = await fetch(`https://securetoken.googleapis.com/v1/token?key=${apiKey}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -65,7 +73,15 @@ async function createAnonymousUser(forceRefresh = false) {
     }
     
     // create new anonymous user if refresh failed or first time
-    const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${import.meta.env.VITE_FIREBASE_API_KEY}`, {
+    const { getFirebaseApiKey } = await import('../config/firebase-config.js');
+    const apiKey = await getFirebaseApiKey();
+    
+    if (!apiKey) {
+      console.error("Firebase API key not available");
+      return null;
+    }
+    
+    const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${apiKey}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

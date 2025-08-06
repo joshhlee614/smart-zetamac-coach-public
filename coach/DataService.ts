@@ -10,7 +10,15 @@ const isTokenExpired = (tokenTimestamp: number) => {
 const refreshAuthToken = async (refreshToken: string) => {
   try {
     console.log('DataService: Refreshing existing auth token...');
-    const response = await fetch(`https://securetoken.googleapis.com/v1/token?key=${process.env.VITE_FIREBASE_API_KEY}`, {
+    const { getFirebaseApiKey } = await import('../config/firebase-config.js');
+    const apiKey = await getFirebaseApiKey();
+    
+    if (!apiKey) {
+      console.error('DataService: Firebase API key not available');
+      return null;
+    }
+    
+    const response = await fetch(`https://securetoken.googleapis.com/v1/token?key=${apiKey}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
